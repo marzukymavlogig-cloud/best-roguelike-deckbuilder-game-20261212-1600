@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashes of the Ninth Bell — a roguelike deckbuilder</title>
+<meta name="description" content="Climb the drowned bell-tower. Build a deck of strikes, guards and tolling bells, read enemy intents, and silence the Ninth Bell. A complete offline roguelike deckbuilder.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Atmospheric backdrop: drowned tower arches, hanging bells, drifting embers (all code-drawn) -->
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <!-- Run HUD: health, gold, floor, deck, relics, potions, seed -->
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <span id="hud-hero" title="The Bellwarden">🔔</span>
+      <span id="hud-hp" class="hud-chip" title="Health"></span>
+      <span id="hud-gold" class="hud-chip" title="Gold"></span>
+      <span id="hud-floor" class="hud-chip" title="Floor"></span>
+      <span id="hud-seed" class="hud-chip dim" title="Run seed"></span>
+    </div>
+    <div id="hud-relics" title="Relics"></div>
+    <div class="hud-right">
+      <div id="hud-potions" title="Potions — click to use in combat"></div>
+      <button id="hud-deck" class="hud-btn" title="View deck (D)">🂠 Deck <b id="hud-deck-count">10</b></button>
+      <button id="hud-map" class="hud-btn" title="View map (Tab)">🗺 Map</button>
+      <button id="hud-mute" class="hud-btn" title="Sound on/off (M)">🔊</button>
+      <button id="hud-help" class="hud-btn" title="How to play (H)">?</button>
+    </div>
+  </header>
+
+  <!-- Screens render here: title, map, combat, reward, shop, rest, event, summary -->
+  <main id="stage"></main>
+
+  <!-- Floating combat numbers and toasts -->
+  <div id="floaters" aria-hidden="true"></div>
+  <div id="toast" class="hidden" role="status"></div>
+
+  <!-- Modal overlay: deck viewer, pile viewer, card picker, help -->
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="overlay-card">
+      <div id="overlay-head"><h2 id="overlay-title"></h2><button id="overlay-close" title="Close (Esc)">✕</button></div>
+      <div id="overlay-body"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
